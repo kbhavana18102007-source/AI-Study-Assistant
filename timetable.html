@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Smart Timetable Generator</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    padding:30px;
+}
+
+.container{
+    width:450px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 30px rgba(56,189,248,0.3);
+}
+
+h1{
+    text-align:center;
+    color:#38bdf8;
+    margin-bottom:30px;
+}
+
+select,input{
+    width:100%;
+    padding:14px;
+    margin:12px 0;
+    border:none;
+    border-radius:10px;
+    background:#1e293b;
+    color:white;
+    outline:none;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    margin-top:20px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(to right,#38bdf8,#6366f1);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 20px rgba(56,189,248,0.5);
+}
+
+#output{
+    margin-top:30px;
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    line-height:2;
+    animation:fadeIn 0.5s ease;
+}
+
+#output h3{
+    color:#38bdf8;
+    margin-bottom:15px;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>AI Smart Timetable 📅</h1>
+
+    <select id="subject1">
+
+        <option>Professional English</option>
+
+        <option>Python for Data Science</option>
+
+        <option>Physics for Information Science</option>
+
+        <option>Data Structures and Design</option>
+
+        <option>Basics Electrical and Electronics Engineering</option>
+
+    </select>
+
+    <select id="subject2">
+
+        <option>Professional English</option>
+
+        <option>Python for Data Science</option>
+
+        <option>Physics for Information Science</option>
+
+        <option>Data Structures and Design</option>
+
+        <option>Basics Electrical and Electronics Engineering</option>
+
+    </select>
+
+    <input type="number" id="hours"
+    placeholder="Available Study Hours">
+
+    <button onclick="generateTimetable()">
+        Generate AI Timetable
+    </button>
+
+    <div id="output"></div>
+
+</div>
+
+<script>
+
+function generateTimetable(){
+
+    let sub1 =
+        document.getElementById("subject1").value;
+
+    let sub2 =
+        document.getElementById("subject2").value;
+
+    let hours =
+        parseInt(document.getElementById("hours").value);
+
+    if(!hours){
+
+        document.getElementById("output").innerHTML =
+        "<p>⚠ Please enter study hours.</p>";
+
+        return;
+    }
+
+    let sub1Hours;
+    let sub2Hours;
+
+    // AI Logic (priority-based)
+
+    if(sub1 === "Data Structures and Design" ||
+       sub1 === "Python for Data Science"){
+
+        sub1Hours = Math.ceil(hours * 0.6);
+        sub2Hours = hours - sub1Hours;
+
+    }else{
+
+        sub1Hours = Math.floor(hours * 0.4);
+        sub2Hours = hours - sub1Hours;
+    }
+
+    document.getElementById("output").innerHTML =
+
+    `
+    <h3>Your AI Study Plan 🚀</h3>
+
+    <p>📘 <b>${sub1}</b> → ${sub1Hours} Hours</p>
+
+    <p>📗 <b>${sub2}</b> → ${sub2Hours} Hours</p>
+
+    <hr style="margin:15px 0; border-color:#334155;">
+
+    <p>🤖 AI Recommendation:</p>
+
+    <p>
+    Focus more on coding and analytical subjects daily
+    for better performance.
+    </p>
+
+    <p>✅ Stay consistent and revise regularly!</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>

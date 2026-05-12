@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>AI Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:white;
+    padding:30px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:40px;
+    color:#38bdf8;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(56,189,248,0.2);
+}
+
+.card h2{
+    margin-bottom:20px;
+    color:#38bdf8;
+    text-align:center;
+}
+
+.progress-circle{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    background:conic-gradient(
+    #38bdf8 0% 75%,
+    #334155 75% 100%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:20px auto;
+    font-size:30px;
+    font-weight:bold;
+}
+
+.subject{
+    margin:15px 0;
+}
+
+.subject p{
+    margin-bottom:8px;
+}
+
+.bar{
+    width:100%;
+    height:10px;
+    background:#334155;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    background:#38bdf8;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 25px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(to right,#38bdf8,#6366f1);
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    display:block;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+canvas{
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>AI Student Dashboard 📊</h1>
+
+<div class="container">
+
+    <!-- OVERALL PROGRESS -->
+
+    <div class="card">
+
+        <h2>Overall Progress</h2>
+
+        <div class="progress-circle">
+            75%
+        </div>
+
+    </div>
+
+    <!-- SUBJECT ANALYSIS -->
+
+    <div class="card">
+
+        <h2>Subject Analysis</h2>
+        <!-- AI PREDICTION -->
+
+<div class="card">
+
+    <h2>AI Weak Subject Prediction 🧠</h2>
+
+    <p id="prediction">
+        Analyzing performance...
+    </p>
+
+</div>
+
+        <div class="subject">
+            <p>Python for Data Science</p>
+
+            <div class="bar">
+                <div class="fill"
+                style="width:90%"></div>
+            </div>
+        </div>
+
+        <div class="subject">
+            <p>Professional English</p>
+
+            <div class="bar">
+                <div class="fill"
+                style="width:70%"></div>
+            </div>
+        </div>
+
+        <div class="subject">
+            <p>Data Structures and Design</p>
+
+            <div class="bar">
+                <div class="fill"
+                style="width:60%"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PERFORMANCE CHART -->
+
+    <div class="card">
+
+        <h2>Weekly Performance</h2>
+
+        <canvas id="myChart"></canvas>
+
+    </div>
+
+</div>
+
+<button
+onclick="window.location.href='timetable.html'">
+
+Generate AI Timetable
+
+</button>
+<button
+onclick="window.location.href='index.html'">
+
+Back to Home
+
+</button>
+
+<script>
+
+const ctx =
+document.getElementById('myChart');
+
+new Chart(ctx, {
+
+    type:'line',
+
+    data:{
+
+        labels:[
+        'Mon',
+        'Tue',
+        'Wed',
+        'Thu',
+        'Fri',
+        'Sat',
+        'Sun'
+        ],
+
+        datasets:[{
+
+            label:'Study Hours',
+
+            data:[
+            2,
+            4,
+            3,
+            5,
+            6,
+            4,
+            7
+            ],
+
+            borderColor:'#38bdf8',
+
+            backgroundColor:'rgba(56,189,248,0.2)',
+
+            tension:0.4,
+
+            fill:true
+
+        }]
+    }
+
+});
+
+</script>
+
+</body>
+</html>

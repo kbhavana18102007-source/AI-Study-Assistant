@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>AI Study Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+    <h1>AI Study Assistant</h1>
+
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Dashboard</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <h2>
+            <span class="typing"></span>
+        </h2>
+
+        <p>
+            AI-powered learning assistant that helps students
+            manage studies, reduce stress, and improve performance.
+        </p>
+
+       <button onclick="window.location.href='login.html'">
+Get Started
+       </button>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png">
+
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <h2>Our Features</h2>
+
+    <div class="feature-box">
+
+        <div class="card">
+            <h3>📅 Smart Timetable</h3>
+            <p>Generates personalized schedules.</p>
+        </div>
+
+        <div class="card">
+            <h3>🤖 AI Chatbot</h3>
+            <p>Instant doubt clarification.</p>
+        </div>
+
+        <div class="card">
+            <h3>📊 Progress Tracking</h3>
+            <p>Track performance daily.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CHATBOT -->
+
+<div class="chat-icon"
+onclick="toggleChat()">
+
+🤖
+
+</div>
+
+<div class="chat-box"
+id="chatBox">
+
+    <div class="chat-header">
+        AI Assistant
+    </div>
+
+    <div class="chat-messages"
+    id="chatMessages">
+
+        <div class="bot-message">
+            Hello 👋 Ask your study doubts!
+        </div>
+
+    </div>
+
+    <div class="chat-input">
+
+        <input type="text"
+        id="userInput"
+        placeholder="Ask something...">
+
+        <button onclick="sendMessage()">
+            Send
+        </button>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>
+        © 2026 AI Study Assistant | SDG 4
+    </p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
